@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1b2350">
+<title>Andrej Mikulik · Cooperativa Condominio Chesa Surlej</title>
+<meta name="description" content="Andrej Mikulik, candidate for the board of the Cooperativa Condominio Chesa Surlej (item 6.1).">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --paper: #faf8f4; --card: #ffffff; --ink: #1d2340; --ink-soft: #4d5372; --ink-faint: #868aa3;
+    --line: #e8e4dc; --navy: #1b2350; --accent: #c46a4a; --accent-soft: #f6e7df;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; height: clamp(300px, 34vw, 470px); overflow: hidden;
+    background: linear-gradient(180deg, #0b1230 0%, #1d2858 38%, #57538e 62%, #c495a8 82%, #f0c3a6 100%); }
+  .hero img.alps { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(180deg, rgba(250,248,244,0), var(--paper)); }
+  .top { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; justify-content: flex-end; padding: max(16px, env(safe-area-inset-top)) 18px 0; }
+  .langs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .langs button { font: 600 13px/1 var(--sans); letter-spacing: .06em; color: rgba(255,255,255,.8); background: none; border: 0; padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: #fff; color: var(--navy); }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+
+  .intro { position: relative; z-index: 2; margin-top: -150px; text-align: center; }
+  .portrait { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; display: block; margin: 0 auto 20px;
+    border: 5px solid #fff; box-shadow: 0 18px 40px -16px rgba(20, 24, 60, .55); background: #ddd; }
+  .kicker { font: 650 12.5px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  h1 { font: 500 clamp(38px, 8vw, 54px)/1.05 var(--serif); margin: 0 0 10px; letter-spacing: -.015em; }
+  .sub { color: var(--ink-soft); margin: 0 0 24px; font-size: 17px; }
+  .contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 9px; padding: 12px 18px; border-radius: 999px; text-decoration: none; font: 600 16px/1 var(--sans);
+    background: var(--card); border: 1px solid var(--line); color: var(--ink); box-shadow: 0 4px 14px -8px rgba(20,24,60,.3); transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -10px rgba(20,24,60,.4); }
+  .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn svg { width: 18px; height: 18px; }
+
+  section { margin: 64px 0 0; }
+  h2 { font: 500 30px/1.2 var(--serif); margin: 0 0 18px; letter-spacing: -.01em; display: flex; align-items: center; gap: 14px; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  p { margin: 0 0 14px; }
+  .about { font-size: 19.5px; line-height: 1.7; }
+
+  .goals { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .goals li { display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: start; background: var(--card); border: 1px solid var(--line);
+    border-radius: 18px; padding: 18px 20px; }
+  .goals .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+  .goals .ic svg { width: 22px; height: 22px; }
+  .goals b { display: block; font: 600 18px/1.35 var(--sans); margin: 2px 0 3px; }
+  .goals span { color: var(--ink-soft); font-size: 17px; line-height: 1.55; }
+
+  .motion { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px 26px 22px; position: relative; overflow: hidden; }
+  .motion::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, var(--navy), #5a5590, var(--accent)); }
+  .motion ol { margin: 6px 0 18px; padding: 0; list-style: none; counter-reset: m; }
+  .motion ol li { counter-increment: m; position: relative; padding: 4px 0 10px 48px; font-weight: 600; font-size: 18.5px; line-height: 1.5; }
+  .motion ol li::before { content: counter(m); position: absolute; left: 0; top: 2px; width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: #fff;
+    font: 600 15px/32px var(--sans); text-align: center; }
+  .small { font-size: 15.5px; color: var(--ink-soft); line-height: 1.55; }
+  .why { margin-top: 18px; padding: 16px 18px; background: var(--paper); border-radius: 14px; font-family: var(--serif); font-size: 19px; line-height: 1.5; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 112px 1fr; gap: 18px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .timeline li:first-child { border-top: 0; }
+  .timeline .yr { font: 600 15px/1.6 var(--sans); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .timeline b { display: block; font-weight: 600; line-height: 1.4; }
+  .timeline span { color: var(--ink-soft); font-size: 16.5px; line-height: 1.5; }
+
+  .reach { text-align: center; background: var(--navy); color: #fff; border-radius: 24px; padding: 34px 24px; }
+  .reach h2 { justify-content: center; color: #fff; } .reach h2::after { display: none; }
+  .reach p { color: rgba(255,255,255,.78); }
+  .reach .lines { font-size: 19px; margin: 6px 0 22px; line-height: 1.9; }
+  .reach .lines a { text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); }
+  .reach .btn { border-color: transparent; }
+
+  footer { margin: 48px 0 0; padding: 22px 0 max(36px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); text-align: center; font-size: 14px; color: var(--ink-faint); }
+
+  @media (max-width: 520px) {
+    body { font-size: 17px; }
+    .hero { height: 290px; }
+    .intro { margin-top: -130px; }
+    .portrait { width: 144px; height: 144px; }
+    section { margin-top: 52px; }
+    h2 { font-size: 26px; }
+    .about { font-size: 18px; }
+    .goals li { grid-template-columns: 40px 1fr; gap: 14px; padding: 16px; }
+    .goals .ic { width: 40px; height: 40px; border-radius: 12px; }
+    .motion { padding: 22px 18px 18px 22px; }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  }
+  @media print {
+    .hero canvas, .langs, .contact { display: none; }
+    .hero { height: 120px; }
+    .intro { margin-top: -60px; }
+    .reach { background: none; color: var(--ink); border: 1px solid var(--line); }
+    .reach p, .reach .lines a { color: var(--ink); }
+    .reach .btn { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero" aria-hidden="false">
+  <img class="alps" src="/assets/alps.svg" alt="">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="top">
+    <div class="langs" role="group" aria-label="Lingua / Sprache / Language">
+      <button type="button" data-lang="it">IT</button>
+      <button type="button" data-lang="de">DE</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="intro">
+    <img class="portrait" src="/assets/andrej.jpg" alt="Andrej Mikulik" width="168" height="168">
+    <p class="kicker" data-t="kicker"></p>
+    <h1>Andrej Mikulik</h1>
+    <p class="sub" data-t="sub"></p>
+    <div class="contact">
+      <a class="btn primary" href="mailto:andrej.mikulik@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-t="email"></span></a>
+      <a class="btn" href="tel:+41799521314"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span data-t="call"></span></a>
+      <a class="btn" href="https://wa.me/41799521314"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>WhatsApp</a>
+    </div>
+  </header>
+
+  <section>
+    <h2 data-t="h_about"></h2>
+    <p class="about" data-t="about"></p>
+  </section>
+
+  <section>
+    <h2 data-t="h_goals"></h2>
+    <ul class="goals">
+      <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div><b data-t="g1h"></b><span data-t="g1"></span></div></li>
+      <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2a5 5 0 0 1 5.5 4.8"/></svg></div><div><b data-t="g2h"></b><span data-t="g2"></span></div></li>
+      <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg></div><div><b data-t="g3h"></b><span data-t="g3"></span></div></li>
+      <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></div><div><b data-t="g4h"></b><span data-t="g4"></span></div></li>
+      <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><div><b data-t="g5h"></b><span data-t="g5"></span></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-t="h_motion"></h2>
+    <div class="motion">
+      <p data-t="m_intro"></p>
+      <ol>
+        <li data-t="m1"></li>
+        <li data-t="m2"></li>
+      </ol>
+      <p class="small" data-t="m_def"></p>
+      <p class="small" data-t="m_vote"></p>
+      <p class="why" data-t="why"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="h_cv"></h2>
+    <ul class="timeline">
+      <li><div class="yr">2014</div><div><b>Google</b><span data-t="cv1"></span></div></li>
+      <li><div class="yr">2010–2014</div><div><b data-t="cv2h"></b><span data-t="cv2"></span></div></li>
+      <li><div class="yr">2009</div><div><b data-t="cv3h"></b><span data-t="cv3"></span></div></li>
+      <li><div class="yr">2004–2010</div><div><b data-t="cv4h"></b><span data-t="cv4"></span></div></li>
+    </ul>
+  </section>
+
+  <section class="reach">
+    <h2 data-t="h_contact"></h2>
+    <p data-t="contact_lead"></p>
+    <p class="lines"><a href="mailto:andrej.mikulik@gmail.com">andrej.mikulik@gmail.com</a><br><a href="tel:+41799521314">+41 79 952 13 14</a></p>
+    <div class="contact">
+      <a class="btn primary" style="background:#fff;color:var(--navy)" href="mailto:andrej.mikulik@gmail.com"><span data-t="email"></span></a>
+      <a class="btn" style="background:rgba(255,255,255,.12);color:#fff" href="https://wa.me/41799521314">WhatsApp</a>
+    </div>
+  </section>
+
+  <footer data-t="footer"></footer>
+</div>
+
+<script src="/assets/snow.js"></script>
+<script>
+  var T = {
+    it: {
+      kicker: "Candidato all'amministrazione della Cooperativa Condominio Chesa Surlej",
+      sub: 'Punto 6.1 · fino al 30.09.2028',
+      email: 'E-mail', call: 'Chiamare',
+      h_about: 'Chi sono',
+      about: "Sono Andrej Mikulik. Con mia moglie sono proprietario dell'appartamento 14 nella Chesa Nair, Via Foppas 30, Surlej, dal marzo 2023. Vivo a Schmerikon e ho lavorato come ingegnere del software e manager presso grandi aziende tecnologiche.",
+      h_goals: 'Cosa voglio fare',
+      g1h: 'Più trasparenza.', g1: 'Mi adopero affinché i proprietari ricevano i contratti e un elenco chiaro dei servizi e possano vedere offerte concorrenti e votarle prima che un contratto venga firmato o rinnovato.',
+      g2h: 'Mettere in contatto i proprietari.', g2: 'Aiutare i proprietari dei diversi edifici a conoscersi, a discutere questioni comuni e a decidere insieme.',
+      g3h: 'Evitare conflitti di interesse.', g3: "Non parteciperò ad alcuna decisione su un contratto in cui ho un interesse e chiederò a ogni membro dell'amministrazione di dichiarare tali interessi.",
+      g4h: 'Essere disponibile', g4: 'per tutti, per domande, discussioni o suggerimenti riguardanti questioni della nostra Cooperativa e dei suoi edifici.',
+      g5h: 'Informare i proprietari', g5: "per iscritto dopo ogni riunione dell'amministrazione.",
+      h_motion: 'La contromozione al punto 6.1',
+      m_intro: "Il punto 6.1 propone la signora Maristella Ratti-Rezzonico come terzo membro dell'amministrazione della Cooperativa Condominio Chesa Surlej, in sostituzione della signora Bergagliotti fino al 30.09.2028. Nell'ambito dello stesso punto propongo un altro candidato: me stesso.",
+      m1: "Il nostro rappresentante vota all'assemblea della Cooperativa per Andrej Mikulik come terzo membro dell'amministrazione, fino al 30.09.2028.",
+      m2: 'Il nostro rappresentante chiede che ogni candidato si presenti a tutti i proprietari prima del voto.',
+      m_def: "Il nostro rappresentante: la persona che rappresenta il nostro edificio all'assemblea della Cooperativa. Secondo l'art. 3 dello Statuto il rappresentante vota come decidono i nostri proprietari.",
+      m_vote: 'Si chiede di votare separatamente sui punti 1 e 2 e di mettere a verbale il risultato. Se il punto 1 non viene approvato, il punto 2 resta valido.',
+      why: 'I proprietari dovrebbero poter scegliere tra candidati di cui sanno qualcosa. Per questo esiste questa pagina.',
+      h_cv: 'Percorso',
+      cv1: 'Ingegnere del software e tech lead manager (Private Search, internazionalizzazione).',
+      cv2h: 'Politecnico Ceco di Praga (ČVUT)', cv2: 'Dottorato in visione artificiale, Center for Machine Perception. Borsa di dottorato di Microsoft Research.',
+      cv3h: 'Microsoft Research, Cambridge (Regno Unito)', cv3: 'Stage di ricerca: un motore di ricerca di immagini veloce.',
+      cv4h: 'Università Carlo di Praga', cv4: 'Laurea triennale e magistrale in informatica, entrambe con lode.',
+      h_contact: 'Contatto',
+      contact_lead: 'Domande, critiche o suggerimenti: scrivetemi o chiamatemi, in italiano, tedesco o inglese.',
+      footer: 'Pagina personale di Andrej Mikulik. Non è un sito della Cooperativa né della sua amministrazione. Dicembre 2026.'
+    },
+    de: {
+      kicker: 'Kandidat für die Verwaltung der Cooperativa Condominio Chesa Surlej',
+      sub: 'Traktandum 6.1 · bis 30.09.2028',
+      email: 'E-Mail', call: 'Anrufen',
+      h_about: 'Über mich',
+      about: 'Ich bin Andrej Mikulik. Meine Frau und ich besitzen seit März 2023 die Wohnung 14 in der Chesa Nair, Via Foppas 30, Surlej. Ich wohne in Schmerikon und habe als Software-Ingenieur und Manager bei grossen Technologiekonzernen gearbeitet.',
+      h_goals: 'Was ich tun möchte',
+      g1h: 'Transparenz schaffen.', g1: 'Ich setze mich dafür ein, dass die Eigentümer die Verträge und eine klare Liste der Leistungen erhalten und konkurrierende Offerten sehen und darüber abstimmen können, bevor ein Vertrag unterzeichnet oder erneuert wird.',
+      g2h: 'Eigentümer vernetzen.', g2: 'Eigentümern der verschiedenen Gebäude helfen, sich kennenzulernen, über gemeinsame Fragen zu sprechen und gemeinsam zu entscheiden.',
+      g3h: 'Interessenkonflikte vermeiden.', g3: 'Ich werde an keinem Entscheid über einen Vertrag teilnehmen, an dem ich ein Interesse habe, und ich werde jedes Mitglied der Verwaltung bitten, solche Interessen offenzulegen.',
+      g4h: 'Erreichbar sein', g4: 'für alle, für Fragen, Diskussionen oder Anregungen zu Themen unserer Cooperativa und ihrer Gebäude.',
+      g5h: 'Die Eigentümer informieren', g5: 'schriftlich nach jeder Sitzung der Verwaltung.',
+      h_motion: 'Der Gegenantrag zu Traktandum 6.1',
+      m_intro: 'Traktandum 6.1 schlägt Frau Maristella Ratti-Rezzonico als drittes Mitglied der Verwaltung der Cooperativa Condominio Chesa Surlej vor, als Nachfolgerin von Frau Bergagliotti bis 30.09.2028. Im Rahmen desselben Traktandums schlage ich einen anderen Kandidaten vor: mich selbst.',
+      m1: 'Unser Vertreter stimmt an der Versammlung der Cooperativa für Andrej Mikulik als drittes Mitglied der Verwaltung, bis 30.09.2028.',
+      m2: 'Unser Vertreter verlangt, dass sich jeder Kandidat vor der Abstimmung allen Eigentümern vorstellt.',
+      m_def: 'Unser Vertreter: die Person, die unser Haus an der Versammlung der Cooperativa vertritt. Nach Art. 3 der Statuten stimmt der Vertreter so, wie unsere Eigentümer entscheiden.',
+      m_vote: 'Bitte über die Punkte 1 und 2 getrennt abstimmen und das Ergebnis protokollieren. Wird Punkt 1 nicht angenommen, gilt Punkt 2 weiterhin.',
+      why: 'Die Eigentümer sollten zwischen Kandidaten wählen können, über die sie etwas wissen. Deshalb gibt es diese Seite.',
+      h_cv: 'Werdegang',
+      cv1: 'Software-Ingenieur und Tech Lead Manager (Private Search, Internationalisierung).',
+      cv2h: 'Tschechische Technische Universität Prag (ČVUT)', cv2: 'Doktorat in Computer Vision, Center for Machine Perception. Doktorandenstipendium von Microsoft Research.',
+      cv3h: 'Microsoft Research, Cambridge (UK)', cv3: 'Forschungspraktikum: eine schnelle Bildsuchmaschine.',
+      cv4h: 'Karls-Universität Prag', cv4: 'Bachelor und Master in Informatik, beide mit Auszeichnung.',
+      h_contact: 'Kontakt',
+      contact_lead: 'Fragen, Kritik oder Anregungen: Schreiben Sie mir oder rufen Sie an, auf Deutsch, Italienisch oder Englisch.',
+      footer: 'Persönliche Seite von Andrej Mikulik. Keine Seite der Cooperativa oder ihrer Verwaltung. Dezember 2026.'
+    },
+    en: {
+      kicker: 'Candidate for the board of the Cooperativa Condominio Chesa Surlej',
+      sub: 'Item 6.1 · until 30.09.2028',
+      email: 'Email', call: 'Call',
+      h_about: 'About me',
+      about: 'I am Andrej Mikulik. My wife and I have owned apartment 14 in Chesa Nair, Via Foppas 30, Surlej, since March 2023. I live in Schmerikon and have worked as a software engineer and manager at big tech companies.',
+      h_goals: 'What I want to do',
+      g1h: 'Bring transparency.', g1: 'Work to make sure owners receive the contracts and a clear list of services, and can see competing offers and vote on them before a contract is signed or renewed.',
+      g2h: 'Connect owners.', g2: 'Help owners of the different buildings get to know each other, talk about shared questions, and decide together.',
+      g3h: 'Avoid conflicts of interest.', g3: 'I will not take part in any decision on a contract in which I have an interest, and I will ask every board member to declare such interests.',
+      g4h: 'Be available', g4: 'to everyone for questions, discussion or suggestions concerning issues of our Cooperativa and its buildings.',
+      g5h: 'Report to the owners', g5: 'in writing after each board meeting.',
+      h_motion: 'The counter-motion to item 6.1',
+      m_intro: 'Item 6.1 proposes Ms Maristella Ratti-Rezzonico as third member of the board of the Cooperativa Condominio Chesa Surlej, to replace Ms Bergagliotti until 30.09.2028. Within the same item I propose a different candidate: myself.',
+      m1: 'Our delegate votes at the Cooperativa assembly for Andrej Mikulik as third board member, until 30.09.2028.',
+      m2: 'Our delegate asks that every candidate introduces themselves to all owners before the vote.',
+      m_def: 'Our delegate: the person who represents our building at the Cooperativa assembly. Under Statuto art. 3 the delegate votes as our owners decide.',
+      m_vote: 'Please vote on points 1 and 2 separately and have the result minuted. If point 1 is not adopted, point 2 still applies.',
+      why: 'Owners should be able to choose between candidates they know something about. That is why this page exists.',
+      h_cv: 'Background',
+      cv1: 'Software engineer and tech lead manager (Private Search, internationalisation).',
+      cv2h: 'Czech Technical University in Prague', cv2: 'PhD in computer vision, Center for Machine Perception. Microsoft Research PhD scholarship.',
+      cv3h: 'Microsoft Research, Cambridge (UK)', cv3: 'Research internship: a fast image search engine.',
+      cv4h: 'Charles University, Prague', cv4: "Bachelor's and master's in computer science, both with honours.",
+      h_contact: 'Contact',
+      contact_lead: 'Questions, criticism or suggestions: write or call me, in English, German or Italian.',
+      footer: 'Personal page of Andrej Mikulik. Not a site of the Cooperativa or its administration. December 2026.'
+    }
+  };
+
+  function pickLang() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (T[q]) return q;
+    var saved = localStorage.getItem('lang');
+    if (T[saved]) return saved;
+    var nav = navigator.languages || [navigator.language || 'de'];
+    for (var i = 0; i < nav.length; i++) { var l = String(nav[i]).slice(0, 2).toLowerCase(); if (T[l]) return l; }
+    return 'de';
+  }
+  function apply(l) {
+    localStorage.setItem('lang', l); document.documentElement.lang = l;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[l][el.dataset.t]; });
+    document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
+  }
+  document.querySelectorAll('.langs button').forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.lang); }); });
+  apply(pickLang());
+  startSnow(document.getElementById('snow'), { density: .8 });
+</script>
+</body>
+</html>
