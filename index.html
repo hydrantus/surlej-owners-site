@@ -87,6 +87,9 @@
   .composer button svg { width: 20px; height: 20px; }
   .msg { min-height: 24px; margin: 14px 0 0; font-size: 15px; color: var(--accent); opacity: 0; transition: opacity .4s; }
   .msg.show { opacity: 1; }
+  .access { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+  .access a { color: #fff; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(255,214,168,.6); white-space: nowrap; }
+  .access a:hover { border-bottom-color: var(--accent); }
 
   .features { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
   .features li { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--ink-soft);
@@ -151,6 +154,7 @@
         </label>
         <p class="msg" id="msg" role="status" aria-live="polite"></p>
       </form>
+      <p class="access"><span data-t="access"></span><br><a id="mail" href="mailto:info@surlej-owners.ch">info@surlej-owners.ch</a></p>
 
       <ul class="features">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span data-t="f1"></span></li>
@@ -174,21 +178,27 @@
     it: {
       lead: 'Tutti i documenti dei nostri condomini in un unico posto, e risposte alle vostre domande, con la fonte.',
       password: 'Password', signin: 'Accedi',
-      soon: "L'accesso sarà attivato a breve. Grazie per la pazienza.",
+      wrong: 'Password non corretta.',
+      access: "Siete proprietari? Chiedete l'accesso ai documenti via e-mail:",
+      subject: 'Accesso surlej-owners.ch',
       f1: 'Regolamenti e verbali', f2: 'Cosa manca', f3: 'Fai una domanda',
       note: "Un'iniziativa privata di proprietari. Non è un sito ufficiale della Cooperativa o della sua amministrazione."
     },
     de: {
       lead: 'Alle Dokumente unserer Häuser an einem Ort, und Antworten auf Ihre Fragen, mit Quelle.',
       password: 'Passwort', signin: 'Anmelden',
-      soon: 'Der Zugang wird in Kürze freigeschaltet. Danke für Ihre Geduld.',
+      wrong: 'Das Passwort ist nicht korrekt.',
+      access: 'Sie sind Eigentümer? Den Zugang zu den Dokumenten erhalten Sie per E-Mail:',
+      subject: 'Zugang surlej-owners.ch',
       f1: 'Reglemente und Protokolle', f2: 'Was noch fehlt', f3: 'Eine Frage stellen',
       note: 'Eine private Initiative von Eigentümern. Keine offizielle Seite der Cooperativa oder ihrer Verwaltung.'
     },
     en: {
       lead: 'All the documents of our buildings in one place, and answers to your questions, with the source.',
       password: 'Password', signin: 'Sign in',
-      soon: 'Access opens soon. Thank you for your patience.',
+      wrong: 'Incorrect password.',
+      access: 'Are you an owner? Request access to the documents by email:',
+      subject: 'Access to surlej-owners.ch',
       f1: 'Rules and minutes', f2: "What's missing", f3: 'Ask a question',
       note: 'A private initiative by owners. Not an official site of the Cooperativa or its administration.'
     }
@@ -208,14 +218,16 @@
     document.querySelectorAll('[data-ph]').forEach(function (el) { el.placeholder = T[l][el.dataset.ph]; });
     document.querySelectorAll('[data-aria]').forEach(function (el) { el.setAttribute('aria-label', T[l][el.dataset.aria]); });
     document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
-    var m = document.getElementById('msg'); if (m.classList.contains('show')) m.textContent = T[l].soon;
+    var m = document.getElementById('msg'); if (m.classList.contains('show')) m.textContent = T[l].wrong;
+    document.getElementById('mail').href = 'mailto:info@surlej-owners.ch?subject=' + encodeURIComponent(T[l].subject);
   }
   document.querySelectorAll('.langs button').forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.lang); }); });
   apply(lang);
 
   document.getElementById('login').addEventListener('submit', function (e) {
     e.preventDefault();
-    var m = document.getElementById('msg'); m.textContent = T[lang].soon; m.classList.add('show');
+    var m = document.getElementById('msg'); m.textContent = T[lang].wrong; m.classList.add('show');
+    e.target.password.select();
   });
 
   // Stars: drawn once, a handful twinkle softly.
