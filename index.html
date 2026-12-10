@@ -110,6 +110,7 @@
     text-shadow: 0 1px 8px rgba(0,0,0,.5); margin: 0 auto 8px; max-width: 760px; }
   .houses span { white-space: nowrap; }
   .houses i { font-style: normal; opacity: .45; margin: 0 .5em; }
+  .credit { font-size: 11px; margin-top: 4px; opacity: .8; } .credit a { color: inherit; }
   .note { font-size: 12.5px; color: rgba(255,255,255,.62); margin: 0; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
 
   @media (max-width: 420px) {
@@ -190,6 +191,7 @@
       <span>Rosatsch</span><i>·</i><span>Club House</span><i>·</i><span>Corvatsch</span><i>·</i><span>Busi</span><i>·</i><span>Murtel</span><i>·</i><span>Nair</span><i>·</i><span>Arlas</span><i>·</i><span>Alva</span><i>·</i><span>San Gian</span>
     </p>
     <p class="note" data-t="note"></p>
+    <p class="note credit"><span data-t="weather"></span> <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a></p>
   </footer>
 </div>
 
@@ -199,6 +201,7 @@
 <script>
   var T = {
     it: {
+      weather: 'Dati meteo:',
       lead: 'Tutti i documenti dei nostri condomini in un unico posto, e risposte alle vostre domande, con la fonte.',
       password: 'Password', signin: 'Accedi',
       wrong: 'Password non corretta.',
@@ -208,6 +211,7 @@
       note: "Un'iniziativa privata di proprietari. Non è un sito ufficiale della Cooperativa o della sua amministrazione."
     },
     de: {
+      weather: 'Wetterdaten:',
       lead: 'Alle Dokumente unserer Häuser an einem Ort, und Antworten auf Ihre Fragen, mit Quelle.',
       password: 'Passwort', signin: 'Anmelden',
       wrong: 'Das Passwort ist nicht korrekt.',
@@ -217,6 +221,7 @@
       note: 'Eine private Initiative von Eigentümern. Keine offizielle Seite der Cooperativa oder ihrer Verwaltung.'
     },
     fr: {
+      weather: 'Données météo :',
       lead: 'Tous les documents de nos immeubles au même endroit, et des réponses à vos questions, avec la source.',
       password: 'Mot de passe', signin: 'Se connecter',
       wrong: 'Mot de passe incorrect.',
@@ -226,6 +231,7 @@
       note: "Une initiative privée de propriétaires. Ce n'est pas un site officiel de la Cooperativa ni de son administration."
     },
     en: {
+      weather: 'Weather data:',
       lead: 'All the documents of our buildings in one place, and answers to your questions, with the source.',
       password: 'Password', signin: 'Sign in',
       wrong: 'Incorrect password.',
