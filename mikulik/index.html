@@ -118,6 +118,7 @@
     <div class="langs" role="group" aria-label="Lingua / Sprache / Language">
       <button type="button" data-lang="it">IT</button>
       <button type="button" data-lang="de">DE</button>
+      <button type="button" data-lang="fr">FR</button>
       <button type="button" data-lang="en">EN</button>
     </div>
   </div>
@@ -190,6 +191,7 @@
 </div>
 
 <script src="/assets/snow.js"></script>
+<script src="/assets/lang.js"></script>
 <script>
   var T = {
     it: {
@@ -217,7 +219,7 @@
       cv3h: 'Microsoft Research, Cambridge (Regno Unito)', cv3: 'Stage di ricerca: un motore di ricerca di immagini veloce.',
       cv4h: 'Università Carlo di Praga', cv4: 'Laurea triennale e magistrale in informatica, entrambe con lode.',
       h_contact: 'Contatto',
-      contact_lead: 'Domande, critiche o suggerimenti: scrivetemi o chiamatemi, in italiano, tedesco o inglese.',
+      contact_lead: 'Domande, critiche o suggerimenti: scrivetemi o chiamatemi.',
       footer: 'Pagina personale di Andrej Mikulik. Non è un sito della Cooperativa né della sua amministrazione. Dicembre 2026.'
     },
     de: {
@@ -245,8 +247,36 @@
       cv3h: 'Microsoft Research, Cambridge (UK)', cv3: 'Forschungspraktikum: eine schnelle Bildsuchmaschine.',
       cv4h: 'Karls-Universität Prag', cv4: 'Bachelor und Master in Informatik, beide mit Auszeichnung.',
       h_contact: 'Kontakt',
-      contact_lead: 'Fragen, Kritik oder Anregungen: Schreiben Sie mir oder rufen Sie an, auf Deutsch, Italienisch oder Englisch.',
+      contact_lead: 'Fragen, Kritik oder Anregungen: Schreiben Sie mir oder rufen Sie an.',
       footer: 'Persönliche Seite von Andrej Mikulik. Keine Seite der Cooperativa oder ihrer Verwaltung. Dezember 2026.'
+    },
+    fr: {
+      kicker: "Candidat à l'administration de la Cooperativa Condominio Chesa Surlej",
+      sub: "Point 6.1 · jusqu'au 30.09.2028",
+      email: 'E-mail', call: 'Appeler',
+      h_about: 'Qui suis-je',
+      about: "Je m'appelle Andrej Mikulik. Avec ma femme, je suis propriétaire de l'appartement 14 de la Chesa Nair, Via Foppas 30, Surlej, depuis mars 2023. J'habite à Schmerikon et j'ai travaillé comme ingénieur logiciel et manager dans de grandes entreprises technologiques.",
+      h_goals: 'Ce que je veux faire',
+      g1h: 'Plus de transparence.', g1: "Faire en sorte que les propriétaires reçoivent les contrats et une liste claire des prestations, et puissent voir des offres concurrentes et voter avant qu'un contrat soit signé ou renouvelé.",
+      g2h: 'Mettre les propriétaires en contact.', g2: 'Aider les propriétaires des différents immeubles à se connaître, à discuter des questions communes et à décider ensemble.',
+      g3h: "Éviter les conflits d'intérêts.", g3: "Je ne participerai à aucune décision sur un contrat dans lequel j'ai un intérêt, et je demanderai à chaque membre de l'administration de déclarer de tels intérêts.",
+      g4h: 'Être disponible', g4: 'pour tous, pour des questions, des discussions ou des suggestions concernant notre Cooperativa et ses immeubles.',
+      g5h: 'Informer les propriétaires', g5: "par écrit après chaque séance de l'administration.",
+      h_motion: 'La contre-proposition au point 6.1',
+      m_intro: "Le point 6.1 propose Mme Maristella Ratti-Rezzonico comme troisième membre de l'administration de la Cooperativa Condominio Chesa Surlej, en remplacement de Mme Bergagliotti jusqu'au 30.09.2028. Dans le cadre du même point, je propose un autre candidat : moi-même.",
+      m1: "Notre représentant vote à l'assemblée de la Cooperativa pour Andrej Mikulik comme troisième membre de l'administration, jusqu'au 30.09.2028.",
+      m2: 'Notre représentant demande que chaque candidat se présente à tous les propriétaires avant le vote.',
+      m_def: "Notre représentant : la personne qui représente notre immeuble à l'assemblée de la Cooperativa. Selon l'art. 3 des statuts, le représentant vote comme nos propriétaires le décident.",
+      m_vote: "Merci de voter séparément sur les points 1 et 2 et de faire inscrire le résultat au procès-verbal. Si le point 1 n'est pas adopté, le point 2 reste valable.",
+      why: "Les propriétaires devraient pouvoir choisir entre des candidats qu'ils connaissent un peu. C'est pour cela que cette page existe.",
+      h_cv: 'Parcours',
+      cv1: 'Ingénieur logiciel et tech lead manager (Private Search, internationalisation).',
+      cv2h: 'Université technique tchèque de Prague (ČVUT)', cv2: 'Doctorat en vision par ordinateur, Center for Machine Perception. Bourse de doctorat de Microsoft Research.',
+      cv3h: 'Microsoft Research, Cambridge (Royaume-Uni)', cv3: "Stage de recherche : un moteur de recherche d'images rapide.",
+      cv4h: 'Université Charles, Prague', cv4: 'Bachelor et master en informatique, tous deux avec mention.',
+      h_contact: 'Contact',
+      contact_lead: 'Questions, critiques ou suggestions : écrivez-moi ou appelez-moi.',
+      footer: "Page personnelle d'Andrej Mikulik. Ce n'est pas un site de la Cooperativa ni de son administration. Décembre 2026."
     },
     en: {
       kicker: 'Candidate for the board of the Cooperativa Condominio Chesa Surlej',
@@ -273,27 +303,17 @@
       cv3h: 'Microsoft Research, Cambridge (UK)', cv3: 'Research internship: a fast image search engine.',
       cv4h: 'Charles University, Prague', cv4: "Bachelor's and master's in computer science, both with honours.",
       h_contact: 'Contact',
-      contact_lead: 'Questions, criticism or suggestions: write or call me, in English, German or Italian.',
+      contact_lead: 'Questions, criticism or suggestions: write or call me.',
       footer: 'Personal page of Andrej Mikulik. Not a site of the Cooperativa or its administration. December 2026.'
     }
   };
 
-  function pickLang() {
-    var q = new URLSearchParams(location.search).get('lang');
-    if (T[q]) return q;
-    var saved = localStorage.getItem('lang');
-    if (T[saved]) return saved;
-    var nav = navigator.languages || [navigator.language || 'de'];
-    for (var i = 0; i < nav.length; i++) { var l = String(nav[i]).slice(0, 2).toLowerCase(); if (T[l]) return l; }
-    return 'de';
-  }
   function apply(l) {
-    localStorage.setItem('lang', l); document.documentElement.lang = l;
+    document.documentElement.lang = l;
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[l][el.dataset.t]; });
     document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
   }
-  document.querySelectorAll('.langs button').forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.lang); }); });
-  apply(pickLang());
+  SiteLang.init({ supported: Object.keys(T), apply: apply });
   startSnow(document.getElementById('snow'), { density: .8 });
 </script>
 </body>

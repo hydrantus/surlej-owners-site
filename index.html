@@ -125,6 +125,7 @@
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-lang="it">IT</button>
       <button type="button" data-lang="de">DE</button>
+      <button type="button" data-lang="fr">FR</button>
       <button type="button" data-lang="en">EN</button>
     </div>
   </header>
@@ -173,6 +174,7 @@
 </div>
 
 <script src="/assets/snow.js"></script>
+<script src="/assets/lang.js"></script>
 <script>
   var T = {
     it: {
@@ -193,6 +195,15 @@
       f1: 'Reglemente und Protokolle', f2: 'Was noch fehlt', f3: 'Eine Frage stellen',
       note: 'Eine private Initiative von Eigentümern. Keine offizielle Seite der Cooperativa oder ihrer Verwaltung.'
     },
+    fr: {
+      lead: 'Tous les documents de nos immeubles au même endroit, et des réponses à vos questions, avec la source.',
+      password: 'Mot de passe', signin: 'Se connecter',
+      wrong: 'Mot de passe incorrect.',
+      access: "Vous êtes propriétaire ? Demandez l'accès aux documents par e-mail :",
+      subject: 'Accès surlej-owners.ch',
+      f1: 'Règlements et procès-verbaux', f2: 'Ce qui manque', f3: 'Poser une question',
+      note: "Une initiative privée de propriétaires. Ce n'est pas un site officiel de la Cooperativa ni de son administration."
+    },
     en: {
       lead: 'All the documents of our buildings in one place, and answers to your questions, with the source.',
       password: 'Password', signin: 'Sign in',
@@ -204,16 +215,9 @@
     }
   };
 
-  function pickLang() {
-    var saved = localStorage.getItem('lang');
-    if (T[saved]) return saved;
-    var nav = (navigator.languages || [navigator.language || 'de']);
-    for (var i = 0; i < nav.length; i++) { var l = String(nav[i]).slice(0, 2).toLowerCase(); if (T[l]) return l; }
-    return 'de';
-  }
-  var lang = pickLang();
+  var lang = 'en';
   function apply(l) {
-    lang = l; localStorage.setItem('lang', l); document.documentElement.lang = l;
+    lang = l; document.documentElement.lang = l;
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[l][el.dataset.t]; });
     document.querySelectorAll('[data-ph]').forEach(function (el) { el.placeholder = T[l][el.dataset.ph]; });
     document.querySelectorAll('[data-aria]').forEach(function (el) { el.setAttribute('aria-label', T[l][el.dataset.aria]); });
@@ -221,8 +225,7 @@
     var m = document.getElementById('msg'); if (m.classList.contains('show')) m.textContent = T[l].wrong;
     document.getElementById('mail').href = 'mailto:info@surlej-owners.ch?subject=' + encodeURIComponent(T[l].subject);
   }
-  document.querySelectorAll('.langs button').forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.lang); }); });
-  apply(lang);
+  SiteLang.init({ supported: Object.keys(T), apply: apply });
 
   document.getElementById('login').addEventListener('submit', function (e) {
     e.preventDefault();
