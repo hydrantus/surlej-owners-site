@@ -57,14 +57,15 @@
   /* ---------- layout ---------- */
   .page { position: relative; z-index: 1; min-height: 100svh; display: flex; flex-direction: column;
     padding: max(18px, env(safe-area-inset-top)) 20px max(18px, env(safe-area-inset-bottom)); }
-  header { display: flex; justify-content: flex-end; }
+  header { position: relative; display: flex; justify-content: center; align-items: center; min-height: 42px; }
+  header .langs { position: absolute; right: 0; top: 0; }
   .langs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px;
     background: rgba(255,255,255,.08); border: 1px solid var(--glass-line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   .langs button { font: 600 13px/1 var(--sans); letter-spacing: .06em; color: var(--ink-soft); background: none; border: 0;
     padding: 8px 12px; border-radius: 999px; cursor: pointer; }
   .langs button[aria-pressed="true"] { background: rgba(255,255,255,.9); color: #1b2350; }
 
-  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 4vh 0 22vh; }
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 3vh 0 5vh; }
   .card { width: min(100%, 460px); text-align: center; padding: 38px 30px 30px; border-radius: 28px;
     background: var(--glass); border: 1px solid var(--glass-line);
     backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
@@ -106,8 +107,13 @@
   .features svg { width: 15px; height: 15px; opacity: .85; }
 
   footer { text-align: center; }
-  .houses { font: 600 11.5px/1.8 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.78);
-    text-shadow: 0 1px 8px rgba(0,0,0,.5); margin: 0 auto 8px; max-width: 760px; }
+  .houses { font: 600 12.5px/1.8 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.9);
+    text-shadow: 0 1px 8px rgba(0,0,0,.55); margin: 0; padding: 0 200px; text-align: center; }
+  @media (max-width: 1100px) {
+    header { flex-direction: column; align-items: stretch; }
+    header .langs { position: static; align-self: flex-end; }
+    .houses { padding: 0; margin-top: 12px; font-size: 11.5px; letter-spacing: .12em; }
+  }
   .houses span { white-space: nowrap; }
   .houses i { font-style: normal; opacity: .45; margin: 0 .5em; }
   .credit { font-size: 11px; margin-top: 4px; opacity: .8; } .credit a { color: inherit; }
@@ -116,7 +122,7 @@
   @media (max-width: 420px) {
     .card { padding: 30px 20px 24px; border-radius: 24px; }
     .lead { font-size: 16px; }
-    main { padding-bottom: 16vh; }
+    main { padding-bottom: 4vh; }
   }
   @media (prefers-reduced-motion: reduce) { .card, .mark svg { animation: none; } }
 </style>
@@ -149,6 +155,9 @@
       <button type="button" data-lang="fr">FR</button>
       <button type="button" data-lang="en">EN</button>
     </div>
+    <p class="houses">
+      <span>Rosatsch</span><i>·</i><span>Club House</span><i>·</i><span>Corvatsch</span><i>·</i><span>Busi</span><i>·</i><span>Murtel</span><i>·</i><span>Nair</span><i>·</i><span>Arlas</span><i>·</i><span>Alva</span><i>·</i><span>San Gian</span>
+    </p>
   </header>
 
   <main>
@@ -187,9 +196,6 @@
   </main>
 
   <footer>
-    <p class="houses">
-      <span>Rosatsch</span><i>·</i><span>Club House</span><i>·</i><span>Corvatsch</span><i>·</i><span>Busi</span><i>·</i><span>Murtel</span><i>·</i><span>Nair</span><i>·</i><span>Arlas</span><i>·</i><span>Alva</span><i>·</i><span>San Gian</span>
-    </p>
     <p class="note" data-t="note"></p>
     <p class="note credit"><span data-t="weather"></span> <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a></p>
   </footer>

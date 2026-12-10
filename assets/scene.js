@@ -193,7 +193,7 @@
       if (el.sun) {
         // Looking south across the lake: east on the left, west on the right.
         el.sun.style.left = clamp(50 + (s.az - 180) / 1.6, -10, 110) + '%';
-        el.sun.style.top = clamp(64 - s.el * 1.6, 6, 80) + '%';
+        el.sun.style.top = clamp(64 - s.el * 1.6, 17, 80) + '%'; // stays below the building names
         el.sun.style.opacity = clamp((s.el + 3) / 5, 0, 1) * (1 - .95 * c);
       }
       if (el.precip) el.precip.set({ mode: w.amount > 0 ? w.mode : 'none', intensity: w.amount, wind: w.wind });
